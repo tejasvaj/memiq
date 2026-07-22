@@ -1,0 +1,14 @@
+Screenshots yahan daalne hain, in exact names se (warna README mein nahi dikhenge):
+
+  splash.png     → Image 1 (MEMIQ splash / startup screen with constellation)
+  loader.png     → Image 2 (Case loader — drop memory image, case details)
+  workspace.png  → Image 3 (Investigate tab — Auto-Investigate bar + questions)
+  verdict.png    → Image 4 (COMPROMISED verdict with 91 threat gauge)
+  timeline.png   → Image 5 (Investigation timeline)
+  custody.png    → Image 6 (Chain of custody)
+  report.png     → PDF ka ek page ka screenshot (ya alag se report tab ka)
+
+Bas apne screenshots ko upar wale naam se rename karke is folder me daal do.
+Phir README apne aap unhe dikhayega.
+
+(Ye .txt file delete kar sakte ho baad me.)

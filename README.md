@@ -8,6 +8,8 @@ Ask a memory image questions in plain English and get court-ready findings —
 MITRE ATT&CK mapped, confidence-scored, and hashed for chain of custody. All
 analysis runs **on-device**; evidence never leaves the machine.
 
+![MEMIQ splash](docs/screenshots/splash.webp)
+
 </div>
 
 ---
@@ -35,6 +37,37 @@ narrative that ties the evidence together.
 - **MITRE ATT&CK coverage matrix** — a heatmap of observed techniques across tactics.
 - **IOC extraction** — external IPs, processes, paths, and hashes pulled from findings.
 - **Reports** — a structured forensic report with PDF export.
+
+## Screenshots
+
+**Auto-Investigate — one click, full verdict**
+
+MEMIQ runs a triage battery and returns a Clean / Suspicious / Compromised
+verdict with a threat score and a narrative. Below: a MemLabs sample scored
+91/100 — Compromised, with injection into `svchost.exe` and `explorer.exe`, an
+abnormal `explorer.exe → cmd.exe` spawn, and external network activity.
+
+![Auto-Investigate verdict](docs/screenshots/verdict.webp)
+
+**Case loader**
+
+![Case loader](docs/screenshots/loader.webp)
+
+**Investigation workspace**
+
+![Workspace](docs/screenshots/workspace.webp)
+
+**Forensic timeline — reconstructed from the image**
+
+![Timeline](docs/screenshots/timeline.webp)
+
+**Chain of custody — every action logged**
+
+![Chain of custody](docs/screenshots/custody.webp)
+
+**Exported PDF report**
+
+![PDF report](docs/screenshots/report.png)
 
 ## How it works
 

@@ -1,0 +1,13 @@
+Screenshots is folder me daalne hain, in EXACT naamon se (.webp extension ke saath):
+
+  splash.webp     → splash / startup screen (M logo + constellation)
+  loader.webp     → case loader (drop image, case details)
+  workspace.webp  → Investigate tab (Auto-Investigate bar)
+  verdict.webp    → COMPROMISED verdict (91 threat gauge)
+  timeline.webp   → investigation timeline
+  custody.webp    → chain of custody
+
+report.png pehle se yaha hai (PDF ka page 1) — usse chhedna nahi.
+
+Tere screenshots already .webp me hain — bas unhe upar wale naam se
+rename karke is folder me daal do. README apne aap dikhayega.
