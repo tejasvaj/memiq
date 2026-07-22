@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEMIQ</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.5.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- SPLASH -->
+    <section id="splash" class="screen splash active">
+      <svg class="constellation cons-strong" viewBox="0 0 1120 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <line class="cons-link" x1="140" y1="150" x2="330" y2="260"/>
+        <line class="cons-link" x1="330" y1="260" x2="250" y2="480"/>
+        <line class="cons-link" x1="330" y1="260" x2="560" y2="180"/>
+        <line class="cons-link" x1="560" y1="180" x2="820" y2="270"/>
+        <line class="cons-link" x1="820" y1="270" x2="960" y2="140"/>
+        <line class="cons-link" x1="820" y1="270" x2="890" y2="520"/>
+        <line class="cons-link" x1="890" y1="520" x2="640" y2="590"/>
+        <line class="cons-link" x1="250" y1="480" x2="450" y2="600"/>
+        <circle class="cons-node n1" cx="140" cy="150" r="4"/>
+        <circle class="cons-node n2" cx="330" cy="260" r="5"/>
+        <circle class="cons-node n3" cx="560" cy="180" r="4"/>
+        <circle class="cons-node n1" cx="820" cy="270" r="5"/>
+        <circle class="cons-node n3" cx="960" cy="140" r="3.5"/>
+        <circle class="cons-node n2" cx="250" cy="480" r="4"/>
+        <circle class="cons-node n1" cx="890" cy="520" r="4"/>
+        <circle class="cons-node n2" cx="640" cy="590" r="3.5"/>
+        <circle class="cons-node n3" cx="450" cy="600" r="4"/>
+      </svg>
+      <div class="splash-inner">
+        <svg class="logo-mark" width="72" height="72" viewBox="0 0 60 60" fill="none">
+          <defs>
+            <linearGradient id="lmg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="56" height="56" rx="15" fill="url(#lmg)"/>
+          <path class="lm-m" d="M15 42 L15 23 L22 23 L30 33 L38 23 L45 23 L45 42"
+                stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path class="lm-ridge r1" d="M19 42 L19 27" stroke="#c4b5fd" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path class="lm-ridge r2" d="M23 42 L23 30 L30 37" stroke="#c4b5fd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path class="lm-ridge r1" d="M41 42 L41 27" stroke="#c4b5fd" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+          <path class="lm-ridge r2" d="M37 42 L37 30 L30 37" stroke="#c4b5fd" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <div class="splash-title">MEMIQ</div>
+        <div class="splash-tagline">Memory forensics, in plain language</div>
+        <div class="splash-bar"><div class="splash-bar-fill" id="splashBar"></div></div>
+        <div class="splash-status" id="splashStatus">Starting local engine…</div>
+        <div class="splash-chips">
+          <span class="splash-chip"><i class="ti ti-shield-lock"></i> On-device</span>
+          <span class="splash-chip"><i class="ti ti-cpu"></i> Volatility 3</span>
+          <span class="splash-chip"><i class="ti ti-sparkles"></i> AI-assisted</span>
+        </div>
+      </div>
+      <div class="splash-foot">Everything runs on this machine · nothing leaves your device</div>
+    </section>
+
+    <!-- CASE LOADER -->
+    <section id="loader" class="screen">
+      <svg class="constellation cons-soft" viewBox="0 0 1120 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <line class="cons-link" x1="120" y1="620" x2="300" y2="520"/>
+        <line class="cons-link" x1="880" y1="130" x2="1020" y2="240"/>
+        <line class="cons-link" x1="1020" y1="240" x2="950" y2="430"/>
+        <circle class="cons-node n1" cx="120" cy="620" r="4"/>
+        <circle class="cons-node n2" cx="300" cy="520" r="3.5"/>
+        <circle class="cons-node n3" cx="880" cy="130" r="4"/>
+        <circle class="cons-node n1" cx="1020" cy="240" r="4.5"/>
+        <circle class="cons-node n2" cx="950" cy="430" r="3.5"/>
+      </svg>
+      <div class="titlebar">
+        <div class="tb-chip"><i class="ti ti-calendar"></i><span id="loaderDate"></span></div>
+        <div class="tb-title"><svg class="tb-logo" width="16" height="16" viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="15" fill="#7c3aed"/><path d="M15 42 L15 23 L22 23 L30 33 L38 23 L45 23 L45 42" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="tb-brand">MEMIQ</span><span class="tb-sep">—</span><span class="tb-sub">New case</span></div>
+        <div class="tb-badge" id="loaderBadge"><span class="dot-green"></span> On-device</div>
+      </div>
+      <div class="loader-body">
+        <div class="loader-left">
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" hidden />
+            <div class="dz-icon"><i class="ti ti-file-upload"></i></div>
+            <div class="dz-title" id="dzTitle">Drop a memory image</div>
+            <div class="dz-sub" id="dzSub">.raw · .mem · .dmp · .lime · .vmem</div>
+            <button class="btn-primary" id="browseBtn">Browse files</button>
+          </div>
+          <div class="dz-reassure"><i class="ti ti-lock"></i> Nothing leaves this machine</div>
+        </div>
+        <div class="loader-right">
+          <div class="loader-hello" id="loaderHello" style="display:none">
+            <span class="hello-avatar" id="helloAvatar"></span>
+            <div><div class="hello-hi">Welcome back</div><div class="hello-name" id="helloName"></div></div>
+          </div>
+          <div class="form-title">Case details</div>
+          <label class="field-label">Case number</label>
+          <input class="field" id="caseNumber" value="" placeholder="e.g. 2026-001 (optional)" />
+          <label class="field-label">Investigating analyst</label>
+          <input class="field" id="analyst" value="" placeholder="Your name" />
+          <label class="field-label">Classification</label>
+          <input class="field" id="classification" value="Confidential — Internal" />
+          <button class="btn-primary btn-block" id="beginBtn" disabled>
+            <i class="ti ti-microscope"></i> Begin investigation
+          </button>
+          <div class="loader-error" id="loaderError"></div>
+          <div class="recents" id="recents" style="display:none">
+            <div class="recents-label">Recent cases</div>
+            <div id="recentsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN WORKSPACE -->
+    <section id="workspace" class="screen">
+      <svg class="constellation cons-mid" viewBox="0 0 1120 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <line class="cons-link" x1="320" y1="150" x2="490" y2="240"/>
+        <line class="cons-link" x1="490" y1="240" x2="420" y2="430"/>
+        <line class="cons-link" x1="490" y1="240" x2="700" y2="170"/>
+        <line class="cons-link" x1="700" y1="170" x2="850" y2="300"/>
+        <line class="cons-link" x1="850" y1="300" x2="780" y2="520"/>
+        <line class="cons-link" x1="420" y1="430" x2="600" y2="560"/>
+        <line class="cons-link" x1="600" y1="560" x2="780" y2="520"/>
+        <circle class="cons-node n1" cx="320" cy="150" r="4"/>
+        <circle class="cons-node n2" cx="490" cy="240" r="5"/>
+        <circle class="cons-node n3" cx="700" cy="170" r="3.5"/>
+        <circle class="cons-node n1" cx="850" cy="300" r="4.5"/>
+        <circle class="cons-node n2" cx="420" cy="430" r="4"/>
+        <circle class="cons-node n3" cx="600" cy="560" r="3.5"/>
+        <circle class="cons-node n1" cx="780" cy="520" r="4"/>
+        <circle class="cons-node n2" cx="950" cy="620" r="3.5"/>
+      </svg>
+      <div class="titlebar">
+        <div class="tb-chip"><span class="tb-avatar" id="analystAvatar">–</span><span id="analystName">Analyst</span></div>
+        <div class="tb-title">
+          <svg class="tb-logo" width="16" height="16" viewBox="0 0 60 60"><rect x="2" y="2" width="56" height="56" rx="15" fill="#7c3aed"/><path d="M15 42 L15 23 L22 23 L30 33 L38 23 L45 23 L45 42" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <span class="tb-brand">MEMIQ</span><span class="tb-sep">—</span>
+          <span class="tb-sub" id="tbCase">Case</span>
+        </div>
+        <div class="tb-right">
+          <button class="tb-icon-btn" id="themeToggle" title="Toggle theme"><i class="ti ti-moon"></i></button>
+          <div class="tb-badge" id="modelBadge"><span class="dot-green"></span> On-device</div>
+        </div>
+      </div>
+
+      <div class="work">
+        <aside class="nav">
+          <div class="nav-label">Workspace</div>
+          <div class="nav-item active" data-view="investigate"><i class="ti ti-message-dots"></i> Investigate</div>
+          <div class="nav-item" data-view="timeline"><i class="ti ti-timeline-event"></i> Timeline</div>
+          <div class="nav-item" data-view="evidence"><i class="ti ti-shield-check"></i> Evidence</div>
+          <div class="nav-item" data-view="report"><i class="ti ti-file-text"></i> Report</div>
+          <div class="nav-spacer"></div>
+          <div class="nav-item" data-view="settings"><i class="ti ti-settings"></i> Settings</div>
+          <div class="nav-foot">
+            <div class="nav-label">Evidence file</div>
+            <div class="nav-file" id="navFile">—</div>
+            <div class="nav-filemeta" id="navFileMeta">—</div>
+          </div>
+        </aside>
+
+        <main class="main-area">
+
+          <!-- INVESTIGATE -->
+          <div class="view active" data-view="investigate">
+            <div class="chat">
+              <div class="chat-scroll" id="chatScroll">
+                <div class="auto-bar" id="autoBar">
+                  <div class="auto-bar-text">
+                    <div class="auto-bar-title">Auto-Investigate</div>
+                    <div class="auto-bar-sub">Run the full triage battery and get a verdict — or ask your own questions below.</div>
+                  </div>
+                  <button class="btn-auto" id="autoBtn"><i class="ti ti-bolt"></i> Auto-Investigate</button>
+                </div>
+                <div class="empty" id="chatEmpty">
+                  <div class="empty-icon"><i class="ti ti-message-dots"></i></div>
+                  <div class="empty-title">Ask the evidence a question</div>
+                  <div class="empty-sub">Try one of these, or run Auto-Investigate above</div>
+                  <div class="suggestions" id="suggestions"></div>
+                </div>
+              </div>
+              <div class="composer">
+                <input class="composer-input" id="questionInput" placeholder="Ask about this memory dump" />
+                <button class="composer-send" id="sendBtn"><i class="ti ti-arrow-up"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TIMELINE -->
+          <div class="view" data-view="timeline">
+            <div class="view-scroll">
+              <div class="view-head"><h2>Investigation timeline</h2><p>Events reconstructed from the memory image, in order.</p></div>
+              <div class="view-search"><i class="ti ti-search"></i><input id="timelineSearch" placeholder="Filter by process or event" /></div>
+              <div id="timelineList" class="timeline"></div>
+            </div>
+          </div>
+
+          <!-- EVIDENCE -->
+          <div class="view" data-view="evidence">
+            <div class="view-scroll">
+              <div class="view-head"><h2>Chain of custody</h2><p>Every action taken on this evidence, in order.</p></div>
+              <div id="custodyList" class="custody"></div>
+            </div>
+          </div>
+
+          <!-- REPORT -->
+          <div class="view" data-view="report">
+            <div class="view-scroll">
+              <div class="view-head report-head">
+                <div><h2>Case report</h2><p>All findings gathered in this investigation.</p></div>
+                <button class="btn-primary" id="exportBtn"><i class="ti ti-file-type-pdf"></i> Export PDF</button>
+              </div>
+              <div class="view-search"><i class="ti ti-search"></i><input id="reportSearch" placeholder="Filter findings by process, technique, or text" /></div>
+              <div id="reportBody" class="report"></div>
+            </div>
+          </div>
+
+          <!-- SETTINGS -->
+          <div class="view" data-view="settings">
+            <div class="view-scroll">
+              <div class="view-head"><h2>Settings</h2><p>Preferences for this workstation.</p></div>
+
+              <div class="settings-group">
+                <div class="settings-group-label">Appearance</div>
+                <div class="setting-row">
+                  <span class="setting-name">Theme</span>
+                  <div class="segmented" id="themeSeg">
+                    <button data-theme-val="light" class="active">Light</button>
+                    <button data-theme-val="dark">Dark</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-group">
+                <div class="settings-group-label">Local AI model</div>
+                <div class="setting-row">
+                  <span class="setting-name">Model</span>
+                  <span class="setting-value" id="setModel">llama3.1:8b</span>
+                </div>
+                <div class="setting-row">
+                  <span class="setting-name">Status</span>
+                  <span class="setting-value" id="setModelStatus">—</span>
+                </div>
+              </div>
+
+              <div class="settings-group">
+                <div class="settings-group-label">Case</div>
+                <div class="setting-row">
+                  <span class="setting-name">Default analyst</span>
+                  <input class="setting-input" id="setAnalyst" />
+                </div>
+              </div>
+
+              <div class="settings-foot">
+                <div>
+                  <div class="settings-version">MEMIQ 1.0</div>
+                  <div class="settings-sub">Volatility 3 · local model · fully offline</div>
+                </div>
+                <div class="tb-badge"><i class="ti ti-lock"></i> No network access</div>
+              </div>
+            </div>
+          </div>
+
+        </main>
+
+        <aside class="integrity">
+          <div class="nav-label">Evidence integrity</div>
+          <div class="hash-card">
+            <div class="hash-label">Dump SHA-256</div>
+            <div class="hash-value" id="dumpHash">—</div>
+          </div>
+          <div class="custody-ok"><i class="ti ti-rosette-discount-check"></i> Custody intact</div>
+          <div class="metrics">
+            <div class="metric"><div class="metric-num" id="mFindings">0</div><div class="metric-label">Findings</div></div>
+            <div class="metric"><div class="metric-num" id="mMitre">0</div><div class="metric-label">MITRE hits</div></div>
+            <div class="metric"><div class="metric-num" id="mPlugins">0</div><div class="metric-label">Plugins run</div></div>
+            <div class="metric"><div class="metric-num" id="mCustody">0</div><div class="metric-label">Custody log</div></div>
+          </div>
+          <div class="integrity-foot" id="modelFoot">Local model · —</div>
+        </aside>
+      </div>
+    </section>
+
+  </div>
+  <script src="main.js" type="module"></script>
+</body>
+</html>
